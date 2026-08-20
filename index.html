@@ -50,8 +50,8 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      width: 442px;
-      height: 173px;
+      width: 294px;
+      height: 115px;
       border-radius: 100px;
       overflow: hidden;
       transition: var(--switch-transition);
@@ -82,15 +82,15 @@
       width: 0px;
       justify-content: center;
       align-items: center;
-      left: 86px;
+      left: 60px;
       transition: var(--switch-transition);
     }
 
     .corona-dark, 
     .corona-bright {
       position: absolute;
-      width: 447px;
-      height: 447px;
+      width: 309px;
+      height: 309px;
       flex-shrink: 0;
       background-repeat: no-repeat;
       background-size: contain;
@@ -100,8 +100,8 @@
     .moon,
     .sun {
       position: absolute;
-      height: 139px;
-      width: 139px;
+      height: 90px;
+      width: 90px;
       flex-shrink: 0;
       background-repeat: no-repeat;
       background-size: contain;
@@ -125,9 +125,10 @@
       left: 0px;
       bottom: 0%;
       position: absolute;
-      width: 442px;
-      height: 346px;
+      width: 295px;
+      height: calc(2*115px);
       background-color: #316aac;
+background-size: contain;
       transition: all 0.6s ease;
     }
 
@@ -137,7 +138,7 @@
     }
 
     .checkbox:checked ~ .celestial-container {
-      left: 358px;
+      left: 235px;
     }
 
     .checkbox:checked ~ .celestial-container .moon {

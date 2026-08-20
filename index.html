@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body class="body">
+    <label class="switch">
+      <input class="checkbox" type="checkbox" />
+      <div
+        class="day-night-wrapper"
+        style="background-image: url(&quot;./public/day-night.svg&quot;)"
+      ></div>
+      <div class="celestial-container">
+        <div
+        class="corona-dark"
+        style="background-image: url(&quot;./public/corona-dark.svg&quot;)"
+        ></div>
+        <div
+        class="corona-bright"
+        style="background-image: url(&quot;./public/corona-bright.svg&quot;)"
+        ></div>
+        <div
+          class="moon"
+          style="background-image: url(&quot;./public/moon.svg&quot;)"
+        ></div>
+        <div
+          class="sun"
+          style="background-image: url(&quot;./public/sun.svg&quot;)"
+        ></div>
+      </div>
+      </div>
+      <div class="shadow" />
+    </label>
+  </body>
+  <style>
+    :root {
+      --switch-transition: all 0.6s ease;
+    }
+    .body {
+      background-color: #ced2e5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 442px;
+      height: 173px;
+      border-radius: 100px;
+      overflow: hidden;
+      transition: var(--switch-transition);
+    }
+
+    .shadow {
+      top: 0;
+      left: 0;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 100px;
+      z-index: 1;
+      box-shadow:
+        inset 4px 4px 10px rgba(0, 0, 0, 0.22),
+        inset -4px -4px 10px rgba(255, 255, 255, 0.1),
+        0 0 0 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .checkbox {
+      opacity: 0;
+    }
+
+    .celestial-container {
+      display: inline-flex;
+      position: absolute;
+      height: 0px;
+      width: 0px;
+      justify-content: center;
+      align-items: center;
+      left: 86px;
+      transition: var(--switch-transition);
+    }
+
+    .corona-dark, 
+    .corona-bright {
+      position: absolute;
+      width: 447px;
+      height: 447px;
+      flex-shrink: 0;
+      background-repeat: no-repeat;
+      background-size: contain;
+      transition: var(--switch-transition);
+    }
+
+    .moon,
+    .sun {
+      position: absolute;
+      height: 139px;
+      width: 139px;
+      flex-shrink: 0;
+      background-repeat: no-repeat;
+      background-size: contain;
+      transition: var(--switch-transition);
+    }
+
+    .corona-dark {
+      width: 447px;
+      height: 447px;
+    }
+
+    .moon, .corona-dark {
+      opacity: 0;
+    }
+
+    .sun, .corona-bright {
+      opacity: 1;
+    }
+
+    .day-night-wrapper {
+      left: 0px;
+      bottom: 0%;
+      position: absolute;
+      width: 442px;
+      height: 346px;
+      background-color: #316aac;
+      transition: all 0.6s ease;
+    }
+
+    .checkbox:checked ~ .day-night-wrapper {
+      bottom: -100%;
+      background-color: #1b1825;
+    }
+
+    .checkbox:checked ~ .celestial-container {
+      left: 358px;
+    }
+
+    .checkbox:checked ~ .celestial-container .moon {
+      opacity: 1;
+    }
+    .checkbox:checked ~ .celestial-container  .corona-dark {
+      opacity: 1;
+    }
+    
+    .checkbox:checked ~ .celestial-container .sun {
+        opacity: 0;
+    }
+    .checkbox:checked ~ .celestial-container  .corona-dark {
+      opacity: 0;
+    }
+  </style>
+</html>
